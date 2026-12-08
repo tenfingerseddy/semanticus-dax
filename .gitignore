@@ -1,0 +1,20 @@
+## .NET build outputs
+bin/
+obj/
+dist/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+## IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+## OS files
+.DS_Store
+Thumbs.db

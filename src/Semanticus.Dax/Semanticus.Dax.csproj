@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Semanticus.Dax</RootNamespace>
+    <AssemblyName>Semanticus.Dax</AssemblyName>
+
+    <!-- NuGet package metadata -->
+    <PackageId>Semanticus.Dax</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Kane Snyder</Authors>
+    <Company>Semanticus</Company>
+    <Copyright>Copyright (c) 2026 Kane Snyder / Semanticus</Copyright>
+    <Description>Clean-room, zero-dependency Roslyn-style lossless DAX lexer, parser, and syntax tree for .NET 8. Supports measures, UDFs, queries (DEFINE/EVALUATE/ORDER BY/START AT/WITH VISUAL SHAPE), visual calculations, and full trivia round-trip.</Description>
+    <PackageTags>dax;powerbi;fabric;analysis-services;parser;lexer;ast;syntax-tree;roslyn;dotnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://semanticus.com.au</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tenfingerseddy/semanticus-dax</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <!-- Symbols, determinism, and XML documentation -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <PathMap Condition="'$(CI)' == 'true'">$(MSBuildProjectDirectory)=/_/src/Semanticus.Dax</PathMap>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Semanticus.Dax.Tests" />
+  </ItemGroup>
+
+</Project>
